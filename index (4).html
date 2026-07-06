@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Family Care Assisted Living, LLC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --white-warm:#FAF6F0;
+    --cream:#F0E8DA;
+    --taupe:#E3D7C4;
+    --sage:#6E7F5C;
+    --sage-dark:#546145;
+    --ochre:#C1874F;
+    --ink:#3B342B;
+    --ink-soft:#5C5346;
+    --line:#DDD0BA;
+    --radius:18px;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--white-warm);
+    color:var(--ink);
+    font-family:'Karla', sans-serif;
+    font-size:17px;
+    line-height:1.65;
+  }
+  h1,h2,h3{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    color:var(--ink);
+    margin:0;
+  }
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;display:block;}
+
+  .wrap{max-width:1120px;margin:0 auto;padding:0 32px;}
+
+  /* ---------- Header ---------- */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(250,246,240,0.92);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:18px 32px; max-width:1120px; margin:0 auto;
+  }
+  .brand{
+    font-family:'Fraunces', serif;
+    font-size:22px;
+    font-weight:600;
+    display:flex; align-items:center; gap:10px;
+  }
+  .brand-mark{
+    width:34px; height:34px; flex-shrink:0;
+  }
+  .navlinks{display:flex; gap:34px; font-size:15px; font-weight:500; color:var(--ink-soft);}
+  .navlinks a:hover{color:var(--sage-dark);}
+  .nav-cta{
+    background:var(--sage);
+    color:#fff !important;
+    padding:10px 20px;
+    border-radius:999px;
+    font-size:14px;
+    font-weight:600;
+  }
+  .nav-cta:hover{background:var(--sage-dark);}
+  .menu-toggle{display:none;}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    padding:76px 0 40px;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero-grid{
+    display:grid;
+    grid-template-columns:1.1fr 1fr;
+    gap:56px;
+    align-items:center;
+  }
+  .eyebrow{
+    text-transform:uppercase;
+    letter-spacing:.12em;
+    font-size:12.5px;
+    font-weight:700;
+    color:var(--sage-dark);
+    margin-bottom:18px;
+    display:inline-block;
+  }
+  .hero h1{
+    font-size:50px;
+    line-height:1.08;
+    letter-spacing:-0.01em;
+  }
+  .hero h1 em{
+    font-style:italic;
+    color:var(--sage-dark);
+  }
+  .hero p.lead{
+    margin-top:22px;
+    font-size:18.5px;
+    color:var(--ink-soft);
+    max-width:480px;
+  }
+  .hero-actions{margin-top:34px; display:flex; gap:16px; flex-wrap:wrap;}
+  .btn-primary{
+    background:var(--ochre);
+    color:#fff;
+    padding:14px 28px;
+    border-radius:999px;
+    font-weight:600;
+    font-size:15px;
+    display:inline-block;
+  }
+  .btn-primary:hover{background:#a86f3b;}
+  .btn-secondary{
+    border:1.5px solid var(--sage);
+    color:var(--sage-dark);
+    padding:13px 26px;
+    border-radius:999px;
+    font-weight:600;
+    font-size:15px;
+    display:inline-block;
+  }
+  .btn-secondary:hover{background:var(--sage); color:#fff;}
+
+  .hero-photo{
+    position:relative;
+    border-radius:28px;
+    overflow:hidden;
+    box-shadow:0 24px 48px -20px rgba(59,52,43,0.35);
+  }
+  .hero-photo img{
+    width:100%; height:460px; object-fit:cover;
+    filter:sepia(18%) saturate(92%) contrast(96%);
+  }
+  .hero-badge{
+    position:absolute; bottom:20px; left:20px;
+    background:rgba(250,246,240,0.95);
+    padding:14px 18px;
+    border-radius:14px;
+    display:flex; align-items:center; gap:12px;
+    box-shadow:0 8px 20px rgba(59,52,43,0.15);
+  }
+  .hero-badge .num{font-family:'Fraunces',serif; font-size:26px; font-weight:600; color:var(--sage-dark);}
+  .hero-badge .label{font-size:12.5px; color:var(--ink-soft); line-height:1.3;}
+
+  /* wavy divider */
+  .divider{
+    display:block; width:100%; height:64px;
+    margin-top:-2px;
+  }
+
+  /* ---------- About ---------- */
+  .about{
+    background:var(--cream);
+    padding:90px 0;
+  }
+  .about-grid{
+    display:grid;
+    grid-template-columns:0.9fr 1.1fr;
+    gap:64px;
+    align-items:center;
+  }
+  .about-photos{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:16px;
+  }
+  .about-photos img{
+    border-radius:20px;
+    height:210px;
+    object-fit:cover;
+    filter:sepia(15%) saturate(90%);
+  }
+  .about-photos .tall{grid-row:span 2; height:436px;}
+  .about h2{font-size:36px; margin-bottom:20px;}
+  .about p{color:var(--ink-soft); margin-bottom:16px; font-size:17px;}
+  .about p:last-of-type{margin-bottom:0;}
+
+  /* ---------- Values ---------- */
+  .values{padding:90px 0;}
+  .section-head{
+    max-width:620px;
+    margin:0 auto 56px;
+    text-align:center;
+  }
+  .section-head .eyebrow{display:block; text-align:center;}
+  .section-head h2{font-size:36px; margin-top:10px;}
+  .section-head p{color:var(--ink-soft); margin-top:14px;}
+
+  .value-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:28px;
+  }
+  .value-card{
+    background:var(--white-warm);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:34px 28px;
+  }
+  .value-icon{
+    width:52px; height:52px;
+    border-radius:14px;
+    background:var(--sage);
+    display:flex; align-items:center; justify-content:center;
+    margin-bottom:20px;
+  }
+  .value-icon svg{width:26px; height:26px; stroke:#fff;}
+  .value-card h3{font-size:20px; margin-bottom:10px;}
+  .value-card p{color:var(--ink-soft); font-size:15.5px; margin:0;}
+
+  /* ---------- Gallery ---------- */
+  .gallery{background:var(--cream); padding:90px 0;}
+  .gallery-grid{
+    display:grid;
+    grid-template-columns:repeat(4, 1fr);
+    gap:18px;
+  }
+  .gallery-grid img{
+    border-radius:16px;
+    height:220px;
+    width:100%;
+    object-fit:cover;
+    filter:sepia(15%) saturate(90%);
+    transition:transform .4s ease;
+  }
+  .gallery-grid a{overflow:hidden; border-radius:16px; display:block;}
+  .gallery-grid a:hover img{transform:scale(1.06);}
+  .gallery-item{margin:0;}
+  .gallery-item figcaption{
+    margin-top:12px;
+    font-size:14.5px;
+    font-weight:600;
+    color:var(--ink-soft);
+    text-align:center;
+  }
+
+  /* ---------- Quote ---------- */
+  .quote-section{padding:100px 0; text-align:center;}
+  .quote-section blockquote{
+    font-family:'Fraunces', serif;
+    font-size:30px;
+    font-weight:500;
+    font-style:italic;
+    max-width:760px;
+    margin:0 auto;
+    color:var(--sage-dark);
+    line-height:1.4;
+  }
+  .quote-section .attribution{
+    margin-top:22px;
+    font-family:'Karla',sans-serif;
+    font-style:normal;
+    font-size:15px;
+    color:var(--ink-soft);
+    font-weight:600;
+  }
+
+  /* ---------- CTA ---------- */
+  .cta-band{
+    background:var(--sage-dark);
+    color:#fff;
+    padding:70px 0;
+    border-radius:32px;
+    margin:0 32px 90px;
+  }
+  .cta-band-inner{
+    max-width:1056px; margin:0 auto; padding:0 32px;
+    display:flex; align-items:center; justify-content:space-between; gap:40px;
+    flex-wrap:wrap;
+  }
+  .cta-band h2{color:#fff; font-size:32px; max-width:480px;}
+  .cta-band p{color:#E7E1D2; margin-top:12px; max-width:480px;}
+  .cta-band .btn-primary{background:var(--ochre);}
+
+  /* ---------- Footer ---------- */
+  footer{
+    background:var(--ink);
+    color:#E7E1D2;
+    padding:56px 0 30px;
+  }
+  .footer-grid{
+    display:grid;
+    grid-template-columns:1.4fr 1fr 1fr;
+    gap:40px;
+    padding-bottom:36px;
+    border-bottom:1px solid rgba(231,225,210,0.15);
+  }
+  footer h4{
+    font-family:'Karla',sans-serif;
+    color:#fff;
+    font-size:14px;
+    text-transform:uppercase;
+    letter-spacing:.08em;
+    margin-bottom:16px;
+  }
+  footer .brand{color:#fff;}
+  footer p{color:#C9BFA9; font-size:15px; max-width:320px;}
+  footer ul{list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:10px;}
+  footer ul a{color:#C9BFA9; font-size:15px;}
+  footer ul a:hover{color:#fff;}
+  .footer-bottom{
+    padding-top:24px;
+    font-size:13.5px;
+    color:#9C927D;
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;
+  }
+
+  @media (max-width:860px){
+    .navlinks{display:none;}
+    .hero-grid, .about-grid{grid-template-columns:1fr; gap:36px;}
+    .hero-photo img{height:320px;}
+    .about-photos .tall{height:260px;}
+    .about-photos img{height:auto;}
+    .value-grid{grid-template-columns:1fr;}
+    .gallery-grid{grid-template-columns:1fr 1fr;}
+    .hero h1{font-size:36px;}
+    .cta-band-inner{justify-content:center; text-align:center;}
+    .footer-grid{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 40 40" fill="none">
+        <path d="M20 4C11 4 4 11 4 20c0 9 7 16 16 16s16-7 16-16C36 11 29 4 20 4z" fill="#E3D7C4"/>
+        <path d="M12 22l8-9 8 9v10a2 2 0 01-2 2h-4v-6h-4v6h-4a2 2 0 01-2-2V22z" fill="#6E7F5C"/>
+      </svg>
+      Family Care Assisted Living
+    </div>
+    <nav class="navlinks">
+      <a href="#about">About</a>
+      <a href="#approach">Our Approach</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a href="#contact" class="nav-cta">Schedule a Visit</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">A Licensed Group Home</span>
+      <h1>A home built around <em>who your child really is.</em></h1>
+      <p class="lead">Family Care Assisted Living, LLC provides a warm, structured residence for autistic children and young adults, where daily routines, sensory needs, and individual strengths all come first.</p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn-primary">Schedule a Visit</a>
+        <a href="#about" class="btn-secondary">Learn About Us</a>
+      </div>
+    </div>
+    <div class="hero-photo">
+      <img src="https://picsum.photos/id/1074/900/900" alt="Family together at home">
+      <div class="hero-badge">
+        <span class="num">24/7</span>
+        <span class="label">Trained staff<br>on site, always</span>
+      </div>
+    </div>
+  </div>
+
+  <svg class="divider" viewBox="0 0 1440 60" preserveAspectRatio="none">
+    <path d="M0,32 C 240,64 480,0 720,24 C 960,48 1200,8 1440,32 L1440,60 L0,60 Z" fill="#F0E8DA"/>
+  </svg>
+</section>
+
+<section class="about" id="about">
+  <div class="wrap about-grid">
+    <div class="about-photos">
+      <img class="tall" src="https://picsum.photos/id/1027/500/900" alt="Child in the garden at the home">
+      <img src="https://picsum.photos/id/1005/500/420" alt="Living room at Family Care">
+      <img src="https://picsum.photos/id/1011/500/420" alt="Shared meal at the home">
+    </div>
+    <div>
+      <span class="eyebrow">About Us</span>
+      <h2>More than a residence. A home, and a community.</h2>
+      <p>At Family Care Assisted Living, LLC, we provide a nurturing, supportive home for autistic children and young adults who need specialized care in a safe, structured environment. We believe every child deserves the chance to grow, learn, and thrive at their own pace, and our team is dedicated to meeting each resident exactly where they are.</p>
+      <p>Our approach centers on individualized care plans built around each child's unique strengths, sensory needs, and communication style. We combine daily living support with skill-building activities, structured routines, and compassionate supervision from staff who understand the autism spectrum and its wide range of needs.</p>
+      <p>We work closely with families to ensure continuity of care and open communication, because our goal is simple: to give every child in our home a place where they feel understood, supported, and empowered to reach their full potential.</p>
+    </div>
+  </div>
+</section>
+
+<section class="values" id="approach">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Our Approach</span>
+      <h2>Care shaped around the child, not the other way around</h2>
+      <p>Every routine, room, and relationship in our home is built with intention.</p>
+    </div>
+    <div class="value-grid">
+      <div class="value-card">
+        <div class="value-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.35-9.5-8.5C.5 8.5 3 5 6.5 5c2 0 3.3 1.1 4 2.2C11.2 6.1 12.5 5 14.5 5 18 5 20.5 8.5 18 12.5 15.5 16.65 12 21 12 21z"/></svg>
+        </div>
+        <h3>Individualized Care Plans</h3>
+        <p>Every resident's plan is shaped around their communication style, sensory needs, and personal goals, not a one-size template.</p>
+      </div>
+      <div class="value-card">
+        <div class="value-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12l2-2m0 0l7-7 7 7m-9-9v9a2 2 0 002 2h4a2 2 0 002-2v-9m-9 9h4"/></svg>
+        </div>
+        <h3>A Real Home Environment</h3>
+        <p>Structured routines, quiet spaces, and shared meals create a rhythm to each day that feels steady and safe.</p>
+      </div>
+      <div class="value-card">
+        <div class="value-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 20h5v-2a4 4 0 00-3-3.87M9 20H4v-2a4 4 0 013-3.87m6-4a4 4 0 10-4-4 4 4 0 004 4zm6 0a4 4 0 10-4-4"/></svg>
+        </div>
+        <h3>Trained, Compassionate Staff</h3>
+        <p>Our caregivers are trained specifically in autism support, always present, and always attentive.</p>
+      </div>
+      <div class="value-card">
+        <div class="value-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20l-8-8a5.5 5.5 0 018-8 5.5 5.5 0 018 8l-8 8z"/></svg>
+        </div>
+        <h3>Family Partnership</h3>
+        <p>We keep families closely informed and involved, because continuity between home and family matters.</p>
+      </div>
+      <div class="value-card">
+        <div class="value-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M3 12h18"/></svg>
+        </div>
+        <h3>Skill-Building Activities</h3>
+        <p>Daily activities are designed to build independence, confidence, and everyday life skills over time.</p>
+      </div>
+      <div class="value-card">
+        <div class="value-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4.5 8-11.8V5l-8-3-8 3v5.2C4 17.5 12 22 12 22z"/></svg>
+        </div>
+        <h3>Safety, Always</h3>
+        <p>Licensed, supervised, and monitored around the clock, so families can feel at ease.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="gallery" id="gallery">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Life in Port St. Lucie</span>
+      <h2>Right in the heart of our community</h2>
+      <p>Just minutes from home, our residents enjoy the parks, gardens, and green spaces that make Port St. Lucie feel like family.</p>
+    </div>
+    <div class="gallery-grid">
+      <figure class="gallery-item">
+        <a href="#"><img src="https://picsum.photos/id/1015/400/400" alt="Placeholder photo for Tradition Town Square"></a>
+        <figcaption>Tradition Town Square</figcaption>
+      </figure>
+      <figure class="gallery-item">
+        <a href="#"><img src="https://picsum.photos/id/1043/400/400" alt="Placeholder photo for Port St. Lucie Botanical Gardens"></a>
+        <figcaption>Port St. Lucie Botanical Gardens</figcaption>
+      </figure>
+      <figure class="gallery-item">
+        <a href="#"><img src="https://picsum.photos/id/1035/400/400" alt="Placeholder photo for Veterans Memorial Park"></a>
+        <figcaption>Veterans Memorial Park</figcaption>
+      </figure>
+      <figure class="gallery-item">
+        <a href="#"><img src="https://picsum.photos/id/1025/400/400" alt="Placeholder photo for local parks and trails"></a>
+        <figcaption>Trails &amp; Green Spaces Nearby</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="quote-section">
+  <div class="wrap">
+    <blockquote>"This is the first place that felt like home, not just a facility."</blockquote>
+    <div class="attribution">— A Family Care Parent</div>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="cta-band" id="contact">
+    <div class="cta-band-inner">
+      <div>
+        <h2>Come see the home for yourself.</h2>
+        <p>We welcome families to tour Family Care Assisted Living and meet our team in person.</p>
+      </div>
+      <a href="mailto:familycareassisted@outlook.com" class="btn-primary">Schedule a Visit</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="brand">Family Care Assisted Living, LLC</div>
+        <p style="margin-top:14px;">A licensed group home providing individualized residential care for autistic children and young adults.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#approach">Our Approach</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:familycareassisted@outlook.com">familycareassisted@outlook.com</a></li>
+          <li><a href="tel:+10000000000">(000) 000-0000</a></li>
+          <li>Port St. Lucie, Florida</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Family Care Assisted Living, LLC. All rights reserved.</span>
+      <span>Licensed & Insured Residential Care</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
